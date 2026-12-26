@@ -1,21 +1,21 @@
 ```markdown
-# 🚗 Car Price Prediction Web App
+# Car Price Prediction Web App
 
-An end-to-end Machine Learning web application built with **Flask** that predicts the estimated market price of used cars in real time. It features a high-end red & white **glassmorphic UI**, dynamic dataset-driven car model selection, and smooth celebration animations.
+An end-to-end Machine Learning web application built with **Flask** that predicts the estimated market price of used cars in real time. It features a red and white **glassmorphic UI**, dynamic dataset-driven car model selection, and smooth celebration animations.
 
 ---
 
-## ✨ Features
+## Features
 
 - **Ensemble ML Model:** Powered by a **Voting Regressor** combining **Ridge Regression**, **Random Forest**, and **XGBoost**.
 - **Dynamic Car Search:** All unique car models are loaded directly from the dataset (`df['name'].unique()`) into a searchable `<datalist>` dropdown.
 - **Automatic Feature Alignment:** Dynamically aligns user inputs to all **226+ one-hot encoded training features** (`model.feature_names_in_`) to prevent feature mismatch errors.
-- **Luxury Glassmorphic UI:** Custom red-and-white frosted glass design with smooth scrolling and responsive layout.
-- **Interactive Result Animations:** Features a **confetti celebration** (`canvas-confetti`) and a smooth **number counter effect** that animates the predicted price from `0` to the final estimate.
+- **Glassmorphic UI:** Custom red-and-white frosted glass design with smooth scrolling and a responsive layout.
+- **Interactive Result Animations:** Includes a **confetti celebration** (`canvas-confetti`) and a smooth **number counter effect** that animates the predicted price from `0` to the final estimate.
 
 ---
 
-## 📊 Model Performance
+## Model Performance
 
 | Metric | Value |
 | :--- | :--- |
@@ -25,7 +25,7 @@ An end-to-end Machine Learning web application built with **Flask** that predict
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Backend:** Python, Flask, Joblib
 - **Machine Learning:** Scikit-learn, XGBoost, Pandas, NumPy
@@ -33,15 +33,15 @@ An end-to-end Machine Learning web application built with **Flask** that predict
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 car-price-prediction-WebApp/
 ├── static/
 │   └── style.css          # Custom glassmorphic styling
 ├── templates/
-│   └── index.html         # Frontend form, datalist, & animations
-├── app.py                 # Flask server & feature alignment logic
+│   └── index.html         # Frontend form, datalist, and animations
+├── app.py                 # Flask server and feature alignment logic
 ├── car_price_model.pkl    # Trained Voting Regressor model
 ├── Car Price Prediction dataset.csv
 └── README.md
@@ -49,7 +49,7 @@ car-price-prediction-WebApp/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Clone the repository
 ```bash
@@ -80,27 +80,28 @@ Open your browser and go to: **`http://127.0.0.1:5000`**
 
 ---
 
-## 💡 Future Improvements
+## Future Improvements
 
 - Add dynamic brand logos based on the selected car model
 - Integrate SQLite to store recent prediction history
 - Add interactive data visualizations (Price vs. Year, Fuel Type trends) using Chart.js
-- Display feature importance / price breakdown for explainable AI
+- Display feature importance and price breakdown for explainable AI
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
-Contributions, issues, and feature requests are welcome! Feel free to fork this repository and submit a pull request.
+Contributions, issues, and feature requests are welcome. Feel free to fork this repository and submit a pull request.
 
 ---
 
-Made with ❤️ using Flask & Machine Learning.
+Built with Flask and Machine Learning.
 ```
 
-Paste karke commit kar dein:
+Once you paste it into `README.md`, you can push it with:
+
 ```powershell
 git add README.md
-git commit -m "Add professional README.md"
+git commit -m "Add README.md"
 git push
 ```
