@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Price Prediction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Hero -->
+    <header class="hero">
+        <span class="badge">AI Powered</span>
+        <h1>Car Price <span>Prediction</span></h1>
+        <p>Enter your car details and instantly get the estimated market price.</p>
+        <a href="#predict" class="scroll-hint" aria-label="Scroll to form">↓</a>
+    </header>
+
+    <!-- Form -->
+    <main class="container" id="predict">
+        <form class="glass-card" action="{{ url_for('predict') }}" method="POST" id="predictForm">
+            <h2>Enter your car details</h2>
+
+            <!-- Dynamic Car Name with Search/Autocomplete Datalist from Dataset -->
+            <div class="field">
+                <label for="car_name">Car Name / Model</label>
+                <input type="text" id="car_name" name="name" list="car_models" placeholder="Type or select car model..." required>
+                <datalist id="car_models">
+                    {% for car in car_names %}
+                    <option value="{{ car }}">
+                    {% endfor %}
+                </datalist>
+            </div>
+
+            <!-- Manufacturing Year Dropdown -->
+            <div class="field">
+                <label for="year">Manufacturing Year</label>
+                <select id="year" name="year" required>
+                    <option value="" disabled selected>Select manufacturing year</option>
+                    <option value="2026">2026</option>
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="2021">2021</option>
+                    <option value="2020">2020</option>
+                    <option value="2019">2019</option>
+                    <option value="2018">2018</option>
+                    <option value="2017">2017</option>
+                    <option value="2016">2016</option>
+                    <option value="2015">2015</option>
+                    <option value="2014">2014</option>
+                    <option value="2013">2013</option>
+                    <option value="2012">2012</option>
+                    <option value="2011">2011</option>
+                    <option value="2010">2010</option>
+                    <option value="2009">2009</option>
+                    <option value="2008">2008</option>
+                    <option value="2007">2007</option>
+                    <option value="2006">2006</option>
+                    <option value="2005">2005</option>
+                </select>
+            </div>
+
+            <!-- Kilometers Driven Dropdown -->
+            <div class="field">
+                <label for="km_driven">Kilometers Driven</label>
+                <select id="km_driven" name="km_driven" required>
+                    <option value="" disabled selected>Select km driven range</option>
+                    <option value="10000">10,000 km</option>
+                    <option value="25000">25,000 km</option>
+                    <option value="45000">45,000 km</option>
+                    <option value="60000">60,000 km</option>
+                    <option value="80000">80,000 km</option>
+                    <option value="100000">100,000+ km</option>
+                </select>
+            </div>
+
+            <!-- Fuel Type -->
+            <div class="field">
+                <label for="fuel">Fuel Type</label>
+                <select id="fuel" name="fuel" required>
+                    <option value="" disabled selected>Select fuel type</option>
+                    <option value="Petrol">Petrol</option>
+                    <option value="Diesel">Diesel</option>
+                    <option value="CNG">CNG</option>
+                    <option value="LPG">LPG</option>
+                    <option value="Electric">Electric</option>
+                </select>
+            </div>
+
+            <!-- Seller Type -->
+            <div class="field">
+                <label for="seller_type">Seller Type</label>
+                <select id="seller_type" name="seller_type" required>
+                    <option value="" disabled selected>Select seller type</option>
+                    <option value="Dealer">Dealer</option>
+                    <option value="Individual">Individual</option>
+                </select>
+            </div>
+
+            <!-- Transmission -->
+            <div class="field">
+                <label for="transmission">Transmission</label>
+                <select id="transmission" name="transmission" required>
+                    <option value="" disabled selected>Select transmission</option>
+                    <option value="Manual">Manual</option>
+                    <option value="Automatic">Automatic</option>
+                </select>
+            </div>
+
+            <!-- Owner -->
+            <div class="field">
+                <label for="owner">Owner</label>
+                <select id="owner" name="owner" required>
+                    <option value="" disabled selected>Select owner type</option>
+                    <option value="First Owner">First Owner</option>
+                    <option value="Second Owner">Second Owner</option>
+                    <option value="Third Owner">Third Owner</option>
+                    <option value="Fourth & Above Owner">Fourth & Above Owner</option>
+                    <option value="Test Drive Car">Test Drive Car</option>
+                </select>
+            </div>
+
+            <button type="submit" class="predict-btn" id="predictBtn">
+                <span>Predict Price</span>
+            </button>
+
+            <!-- Result -->
+            {% if prediction_raw %}
+            <div class="result-card" id="result">
+                <p class="result-label">Estimated Price</p>
+                <p class="result-value" id="priceValue" data-price="{{ prediction_raw }}">PKR 0</p>
+            </div>
+            {% endif %}
+        </form>
+
+        <footer class="footer">Made with ❤️ using Flask &amp; Machine Learning</footer>
+    </main>
+
+    <script>
+        // Button loading state
+        document.getElementById('predictForm').addEventListener('submit', function () {
+            var btn = document.getElementById('predictBtn');
+            btn.classList.add('loading');
+            btn.querySelector('span').textContent = 'Predicting...';
+        });
+
+        // Result aane par automatically us tak scroll
+        var result = document.getElementById('result');
+        if (result) {
+            result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+    <!-- Confetti Library CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // Button loading state
+        document.getElementById('predictForm').addEventListener('submit', function () {
+            var btn = document.getElementById('predictBtn');
+            btn.classList.add('loading');
+            btn.querySelector('span').textContent = 'Predicting...';
+        });
+
+        // Agar prediction text mojood hai toh animation aur counter chalayein
+        window.addEventListener('DOMContentLoaded', (event) => {
+            var resultCard = document.getElementById('result');
+            if (resultCard) {
+                // 1. Trigger Confetti Animation
+                confetti({
+                    particleCount: 120,
+                    spread: 80,
+                    origin: { y: 0.7 }
+                });
+
+                // 2. Number Counter Effect
+                const valueElement = document.getElementById('priceValue');
+                if (valueElement) {
+                    const rawValue = valueElement.getAttribute('data-price');
+                    const finalPrice = parseFloat(rawValue);
+                    
+                    if (!isNaN(finalPrice)) {
+                        let currentPrice = 0;
+                        const duration = 1500; // 1.5 seconds total time
+                        const steps = 60;      // smoothness steps
+                        const increment = finalPrice / steps;
+                        const stepTime = duration / steps;
+
+                        const counter = setInterval(() => {
+                            currentPrice += increment;
+                            if (currentPrice >= finalPrice) {
+                                currentPrice = finalPrice;
+                                clearInterval(counter);
+                            }
+                            // Format with commas
+                            valueElement.textContent = 'PKR ' + Math.round(currentPrice).toLocaleString();
+                        }, stepTime);
+                    }
+                }
+
+                // Smooth scroll to result
+                resultCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
+    </script>
+</body>
+</html>
